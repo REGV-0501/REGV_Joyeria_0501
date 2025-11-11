@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Iniciar Sesión{% endblock %}
+{% block header_title %}Iniciar Sesión{% endblock %}
+
+{% block content %}
+    <form class="campoform" method="post">
+        {% csrf_token %}
+        <label>Usuario:</label><br>
+        <input type="text" name="username" required><br><br>
+        <label>Contraseña:</label><br>
+        <input type="password" name="password" required><br><br>
+        <input type="submit" value="Iniciar Sesión" class="iniciosesion"><br><br>
+        <a href="{% url 'crear_cuenta' %}" class="enlacesesion">¿No tienes cuenta? Crea una.</a>
+    </form>
+
+    <style>
+        .campoform {
+            max-width: 400px;
+            margin: auto;
+            padding: 20px;
+            border: 4px solid #cb8933;
+            border-radius: 5px;
+            background-color: #382f32;
+            color: #cb8933;
+            text-align: center;
+        }
+        .campoform input {
+            width: 80%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+        }
+        .iniciosesion {
+            background-color: #cb8933;
+            color: #382f32;
+            text-align: center;
+            width: 80%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            border: none;
+        }
+        .enlacesesion {
+            color: #feeb9e;
+        }
+    </style>
+{% endblock %}

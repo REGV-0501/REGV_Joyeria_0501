@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Información de Entrega{% endblock %}
+{% block header_title %}Información de Entrega{% endblock %}
+
+{% block content %}
+    <form class="campoform" method="post">
+        {% csrf_token %}
+        <h3>Entrega:</h3>
+        <label>País:</label><br>
+        <input type="text" value="México" readonly style="background-color: #eee;"><br><br>
+        <label>Código Postal:</label><br>
+        {{ form.cp }}<br><br>
+        <label>Ciudad:</label><br>
+        {{ form.ciudad }}<br><br>
+        <label>Colonia:</label><br>
+        {{ form.colonia }}<br><br>
+        <label>Calle:</label><br>
+        {{ form.calle }}<br><br>
+        <label>Número:</label><br>
+        {{ form.numero }}<br><br>
+        <input type="submit" value="Crear cuenta" class="iniciosesion"><br><br>
+        <a href="{% url 'iniciar_sesion' %}" class="enlacesesion">¿Ya tienes cuenta? Inicia sesión aquí.</a>
+    </form>
+
+    <style>
+        .campoform {
+            max-width: 400px;
+            margin: auto;
+            padding: 20px;
+            border: 4px solid #cb8933;
+            border-radius: 5px;
+            background-color: #382f32;
+            color: #cb8933;
+            text-align: center;
+        }
+        .campoform input {
+            width: 80%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+        }
+        .iniciosesion {
+            background-color: #cb8933;
+            color: #382f32;
+            text-align: center;
+            width: 80%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            border: none;
+        }
+        .enlacesesion {
+            color: #feeb9e;
+        }
+    </style>
+{% endblock %}

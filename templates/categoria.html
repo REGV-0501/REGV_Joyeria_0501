@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ categoria.nombre }}{% endblock %}
+{% block header_title %}{{ categoria.nombre }}{% endblock %}
+
+{% block content %}
+    <h2>{{ categoria.nombre }}:</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px;">
+        {% for producto in productos %}
+        <div class="producto" style="text-align: center; width: 300px;">
+            <a href="{% url 'producto' producto.id %}">
+                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" style="width: 250px; height: 250px; object-fit: cover; border-radius: 5%;">
+            </a>
+            <h3>{{ producto.nombre }}</h3>
+            <p style="color: #cb8933; font-size: 20px;">$ {{ producto.precio }} MXN</p>
+        </div>
+        {% empty %}
+        <p>No hay productos en esta categoría.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

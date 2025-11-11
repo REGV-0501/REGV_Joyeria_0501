@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Joyería B - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: bold;
+        }
+        body {
+            background-color: white;
+            color: #382f32;
+            padding: 0;
+        }
+        header {
+            background-color: #382f32;
+            color: white;
+            padding: 20px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+        }
+        ul li a {
+            text-decoration: none;
+            background-color: #382f32;
+            color: white;
+            display: block;
+            padding: 15px 20px;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        ul li a.active {
+            background-color: #cb8933;
+            color: #382f32;
+            text-align: center;
+        }
+        .menu-hamburguesa {
+            background-color: #382f32;
+            color: white;
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+            position: fixed;
+            top: 75px;
+            right: 0;
+            height: 100%;
+            width: 230px;
+            z-index: 999;
+        }
+        .boton {
+            border: none;
+            background-color: #382f32;
+            color: white;
+            font-size: 50px;
+            cursor: pointer;
+            width: 50px;
+            z-index: 1000;
+            top: 0;
+            right: 0;
+            position: fixed;
+            display: block;
+        }
+        .menu-hamburguesa.active {
+            transform: translateX(0);
+            transition: transform 0.3s ease-in-out;
+        }
+        .menu-hamburguesa li a:hover {
+            background-color: #feeb9e;
+            color: #382f32;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .contenedor {
+            margin-top: 75px;
+            padding: 20px;
+            min-height: calc(100vh - 150px);
+        }
+        .contenedor p {
+            font-size: 20px;
+            justify-content: left;
+        }
+        .contenedor h2 {
+            font-size: 30px;
+        }
+        .contenedor img {
+            display: block;
+            margin: auto;
+            border-radius: 2%;
+        }
+        footer {
+            width: 100%;
+            background-color: #382f32;
+            color: white;
+            text-align: center;
+            height: 50px;
+            padding-top: 15px;
+        }
+        .compra {
+            border: none;
+            background-color: #382f32;
+            color: white;
+            cursor: pointer;
+            width: 50px;
+            z-index: 1000;
+            top: 20px;
+            right: 50px;
+            position: fixed;
+            display: block;
+        }
+        .cuentaopcion {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .enlacecarrito {
+            color: white;
+        }
+        .messages {
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-gem fa-2x" style="color:#cb8933"></i>
+            <h1>Joyería B - {% block header_title %}{% endblock %}</h1>
+        </div>
+        <div class="compra">
+            <a href="{% url 'carrito' %}" class="enlacecarrito">
+                <i class="fa-solid fa-bag-shopping fa-2x"></i>
+            </a>
+        </div>
+        <div class="boton" id="boton-menu">☰</div>
+    </header>
+    
+    <div class="menu-hamburguesa" id="menu-hamburguesa">
+        <ul>
+            <li><a href="{% url 'index' %}">Inicio</a></li>
+            <li><a href="#">Anillos</a></li>
+            <li><a href="#">Collares</a></li>
+            <li><a href="#">Colgantes</a></li>
+            <li><a href="#">Pendientes</a></li>
+            <li><a href="#">Pulseras & Brazalete</a></li>
+            <li>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'cerrar_sesion' %}" class="cuentaopcion">
+                        <i class="fa-solid fa-user"></i><h3>Cerrar Sesión</h3>
+                    </a>
+                {% else %}
+                    <a href="{% url 'iniciar_sesion' %}" class="cuentaopcion">
+                        <i class="fa-solid fa-user"></i><h3>Cuenta</h3>
+                    </a>
+                {% endif %}
+            </li>
+        </ul>
+    </div>
+    
+    <div class="contenedor">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="messages {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        {% block content %}
+        {% endblock %}
+    </div>
+    
+    <footer>
+        <h2>García Vázquez Rafael Eliseo 5ºJ</h2>
+    </footer>
+    
+    <script>
+        const menuBtn = document.getElementById('boton-menu')
+        const menu = document.getElementById('menu-hamburguesa')
+        menuBtn.addEventListener('click', () => {
+            menu.classList.toggle('active')
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio{% endblock %}
+{% block header_title %}Inicio{% endblock %}
+
+{% block content %}
+    <h2>Nuestro Legado</h2>
+    <p>Joyería B es una de las joyerías mexicanas más reconocidas por su calidad y tradición. Con más de 30 años siendo una de las principales joyerías en México, Joyería B se ha consolidado como referente en calidad y tradición, nos hemos destacado por ofrecer piezas únicas, elaboradas con los más altos estándares de excelencia y un compromiso inquebrantable con nuestros clientes.</p>
+    
+    <h2>Innovación & Tradición</h2>
+    <p>Pero esta innovación no se aleja de la tradición. Villegas cuenta que en sus fábricas es posible encontrar a tres generaciones de una familia de orfebres (abuelo, padre e hijo) trabajando juntas, transmitiendo todos los conocimientos del pasado y del presente para la creación de joyas, ejemplo de ello son piezas únicas como la cadena de oro blanco con diamantes, que reflejan la innovación sin perder la esencia de la tradición.</p>
+    
+    <img src="https://via.placeholder.com/1000x300" alt="Tradicion" style="width: 100%; max-width: 1000px; height: auto;">
+    
+    <h2 style="margin-top: 40px;">Productos Destacados</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px;">
+        {% for producto in productos_destacados %}
+        <div class="producto" style="text-align: center; width: 300px;">
+            <a href="{% url 'producto' producto.id %}">
+                {% if producto.imagen %}
+                    <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" style="width: 250px; height: 250px; object-fit: cover; border-radius: 5%;">
+                {% else %}
+                    <img src="https://via.placeholder.com/250" alt="{{ producto.nombre }}" style="width: 250px; height: 250px; object-fit: cover; border-radius: 5%;">
+                {% endif %}
+            </a>
+            <h3>{{ producto.nombre }}</h3>
+            <p style="color: #cb8933; font-size: 20px;">$ {{ producto.precio }} MXN</p>
+        </div>
+        {% empty %}
+        <p>No hay productos destacados disponibles.</p>
+        {% endfor %}
+    </div>
+    
+    <h2 style="margin-top: 40px;">Categorías</h2>
+    <div style="display: flex; gap: 20px; margin-top: 20px;">
+        {% for categoria in categorias %}
+        <a href="{% url 'categoria' categoria.id %}" style="text-decoration: none;">
+            <div style="background-color: #382f32; color: white; padding: 20px; border-radius: 10px; text-align: center; min-width: 150px;">
+                <h3>{{ categoria.nombre }}</h3>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+{% endblock %}
